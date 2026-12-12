@@ -21,6 +21,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Dependency security audit
+        run: npm audit || true
+
+      - name: Production dependency security audit
+        run: npm audit --omit=dev || true
+
       - name: Lint
         run: npm run lint
 
